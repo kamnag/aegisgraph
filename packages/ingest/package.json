@@ -1,0 +1,16 @@
+{
+  "name": "@aegisgraph/ingest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local, browser-safe parsers and the Relate loader for AegisGraph NHIM",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts"
+  },
+  "dependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@relate/relate": "1.5.0",
+    "yaml": "^2.8.1"
+  }
+}

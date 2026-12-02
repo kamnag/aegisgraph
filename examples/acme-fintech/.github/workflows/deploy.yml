@@ -1,0 +1,16 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+      - name: publish
+        env:
+          LEGACY_API_KEY: "ak_live_legacy_ci_demo_key_do_not_use_0001"
+          LEGACY_API_KEY_AGE_DAYS: "240"
+          AWS_ROLE: "${{ secrets.AWS_DEPLOY_ROLE }}"
+        run: ./scripts/deploy.sh

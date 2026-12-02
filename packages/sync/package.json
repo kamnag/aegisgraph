@@ -1,0 +1,15 @@
+{
+  "name": "@aegisgraph/sync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Push an AegisGraph snapshot to Neo4j or AuraDB",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@aegisgraph/ingest": "workspace:*",
+    "neo4j-driver": "^6.0.0"
+  }
+}

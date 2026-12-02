@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: docs-site
+spec:
+  template:
+    spec:
+      serviceAccountName: docs-site
+      containers:
+        - name: docs
+          image: acme/docs:1.0.0
+          env:
+            - name: PUBLIC_BASE_URL
+              value: https://docs.acme.example

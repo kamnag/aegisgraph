@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.eslintcache
+*.log
+.DS_Store
+apps/wasm-explorer/dist
+.vercel
+*.tsbuildinfo
+.cursor

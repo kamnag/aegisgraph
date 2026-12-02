@@ -1,0 +1,42 @@
+{
+  "name": "aegisgraph",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AegisGraph NHIM — embedded non-human identity and agentic blast-radius control plane on Relate by Neo4j",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.24.0",
+  "scripts": {
+    "build": "pnpm -r --if-present build",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p apps/wasm-explorer",
+    "test": "vitest run",
+    "lint": "eslint packages scripts tests apps/wasm-explorer/src",
+    "format": "prettier --write .",
+    "aegis": "tsx packages/cli/src/index.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:agent": "tsx packages/guardrail/src/demoAgent.ts",
+    "explorer": "pnpm --filter @aegisgraph/wasm-explorer dev",
+    "build:example": "tsx scripts/build-example.ts",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "devDependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@aegisgraph/guardrail": "workspace:*",
+    "@aegisgraph/ingest": "workspace:*",
+    "@aegisgraph/rules": "workspace:*",
+    "@changesets/cli": "^2.29.7",
+    "@relate/relate-wasm": "1.5.0",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.6.2",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^4.0.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "koffi"]
+  }
+}

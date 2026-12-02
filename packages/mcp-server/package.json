@@ -1,0 +1,18 @@
+{
+  "name": "@aegisgraph/mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server exposing AegisGraph audit, impact, and guardrail checks",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@aegisgraph/guardrail": "workspace:*",
+    "@aegisgraph/ingest": "workspace:*",
+    "@aegisgraph/rules": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.25.76"
+  }
+}

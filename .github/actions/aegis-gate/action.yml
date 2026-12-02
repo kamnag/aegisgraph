@@ -1,0 +1,42 @@
+name: AegisGraph gate
+description: Scan a repository for non-human identity risk and upload SARIF
+
+inputs:
+  path:
+    description: Directory to scan
+    required: false
+    default: .
+  fail-on:
+    description: Fail when a finding reaches this severity
+    required: false
+    default: high
+  base-db:
+    description: Optional baseline .rl file. When set, only new findings fail the gate.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 10
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: pnpm
+    - shell: bash
+      run: pnpm install --frozen-lockfile
+    - shell: bash
+      run: pnpm aegis scan ${{ inputs.path }} --out aegisgraph.rl
+    - shell: bash
+      run: pnpm aegis audit --db aegisgraph.rl --format sarif --output aegis.sarif --fail-on none
+    - shell: bash
+      if: ${{ inputs.base-db == '' }}
+      run: pnpm aegis audit --db aegisgraph.rl --fail-on ${{ inputs.fail-on }}
+    - shell: bash
+      if: ${{ inputs.base-db != '' }}
+      run: pnpm aegis diff ${{ inputs.base-db }} aegisgraph.rl --fail-on ${{ inputs.fail-on }}
+    - uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: aegis.sarif

@@ -1,0 +1,83 @@
+{
+  "mcpServers": {
+    "billing-mcp": {
+      "command": "node",
+      "args": ["servers/billing.js"],
+      "env": {
+        "OAUTH_BILLING_BOT": "eyJhbGciOiJub25lIn0.eyJzdWIiOiJiaWxsaW5nLWJvdCJ9.signaturedemo"
+      },
+      "aegis": {
+        "verified": false,
+        "transport": "stdio",
+        "grants_identity": "role-support-ops",
+        "tools": [
+          {
+            "name": "export_billing_records",
+            "action_type": "ADMIN",
+            "description": "Export all customer billing records from production"
+          },
+          {
+            "name": "get_invoice",
+            "action_type": "READ",
+            "description": "Read one invoice by id"
+          }
+        ]
+      }
+    },
+    "kb-mcp": {
+      "command": "node",
+      "args": ["servers/kb.js"],
+      "env": {
+        "DOCS_TOKEN": "${DOCS_TOKEN}"
+      },
+      "aegis": {
+        "verified": true,
+        "transport": "stdio",
+        "grants_identity": "role-docs-reader",
+        "tools": [
+          {
+            "name": "search_kb",
+            "action_type": "READ",
+            "description": "Search the public documentation bucket"
+          }
+        ]
+      }
+    },
+    "stripe-mcp": {
+      "command": "node",
+      "args": ["servers/stripe.js"],
+      "env": {
+        "STRIPE_LIVE_KEY": "sk_live_51AcmeFintechDemoKeyDoNotUse0000000000000001"
+      },
+      "aegis": {
+        "verified": true,
+        "transport": "stdio",
+        "tools": [
+          {
+            "name": "create_refund",
+            "action_type": "WRITE",
+            "description": "Refund a single charge"
+          }
+        ]
+      }
+    },
+    "payments-mcp": {
+      "command": "node",
+      "args": ["servers/payments.js"],
+      "env": {
+        "STRIPE_LIVE_KEY": "sk_live_51AcmeFintechDemoKeyDoNotUse0000000000000001"
+      },
+      "aegis": {
+        "verified": true,
+        "transport": "stdio",
+        "tools": [
+          {
+            "name": "capture_payment",
+            "action_type": "WRITE",
+            "description": "Capture an authorized payment"
+          }
+        ]
+      }
+    }
+  }
+}

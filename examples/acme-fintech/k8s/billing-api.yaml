@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: billing-api
+spec:
+  template:
+    spec:
+      serviceAccountName: billing-api
+      containers:
+        - name: billing-api
+          image: acme/billing-api:3.2.0
+          env:
+            - name: STRIPE_LIVE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: stripe
+                  key: STRIPE_LIVE_KEY

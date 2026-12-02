@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  background: #070b14;
+  color: #e8eef9;
+  font-family: "Segoe UI", sans-serif;
+}
+
+#graph {
+  width: 100%;
+  height: 100%;
+}

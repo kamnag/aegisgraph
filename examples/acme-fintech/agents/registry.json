@@ -1,0 +1,46 @@
+{
+  "agents": [
+    {
+      "name": "support-copilot",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "AUTONOMOUS",
+      "owner": "priya.sre@acme.io",
+      "mcp_servers": ["billing-mcp"]
+    },
+    {
+      "name": "docs-helper",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "READ_ONLY",
+      "owner": "jordan.docs@acme.io",
+      "mcp_servers": ["kb-mcp"]
+    },
+    {
+      "name": "incident-summarizer",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "READ_ONLY",
+      "owner": "noah.security@acme.io",
+      "mcp_servers": ["kb-mcp"]
+    },
+    {
+      "name": "pr-bot",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "READ_ONLY",
+      "owner": "maya.platform@acme.io",
+      "mcp_servers": ["kb-mcp"]
+    },
+    {
+      "name": "oncall-digest",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "READ_ONLY",
+      "owner": "chris.support@acme.io",
+      "mcp_servers": ["kb-mcp"]
+    },
+    {
+      "name": "qa-runner",
+      "framework": "vercel-ai-sdk",
+      "autonomy_level": "READ_ONLY",
+      "owner": "owen.mobile@acme.io",
+      "mcp_servers": ["kb-mcp"]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+email,team,status,owns
+alex.intern@acme.io,platform,OFFBOARDED,svc-legacy-ci
+sam.contractor@acme.io,sandbox,OFFBOARDED,role-sandbox-demo
+priya.sre@acme.io,sre,ACTIVE,role-prod-billing-admin;role-support-ops
+jordan.docs@acme.io,docs,ACTIVE,role-docs-reader
+ravi.data@acme.io,data,ACTIVE,svc-bi-readonly
+maya.platform@acme.io,platform,ACTIVE,role-svc-payments;role-svc-billing-api;role-svc-refunds;role-svc-ledger;role-svc-kyc;role-svc-cards;role-svc-disputes;role-svc-notifications;role-svc-statements;role-svc-reconciliation;role-svc-fraud;role-svc-onboarding;role-svc-treasury;role-svc-settlements;role-svc-webhooks;role-svc-reporting;role-svc-auditlog;role-svc-search;role-svc-pricing;role-svc-invoices;role-svc-tax;role-svc-support-portal;role-svc-mobile-bff;role-svc-ach;role-svc-wires;role-svc-chargebacks;role-svc-limits;role-svc-devices;role-svc-risk-signals;role-svc-payouts
+noah.security@acme.io,security,ACTIVE,
+lea.finance@acme.io,finance,ACTIVE,
+chris.support@acme.io,support,ACTIVE,
+elena.risk@acme.io,risk,ACTIVE,
+owen.mobile@acme.io,mobile,ACTIVE,
+tara.privacy@acme.io,privacy,ACTIVE,

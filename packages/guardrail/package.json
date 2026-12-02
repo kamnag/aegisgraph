@@ -1,0 +1,18 @@
+{
+  "name": "@aegisgraph/guardrail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "In-process Relate guardrail for Vercel AI SDK tools",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@aegisgraph/ingest": "workspace:*",
+    "@aegisgraph/rules": "workspace:*",
+    "ai": "^7.0.0",
+    "picocolors": "^1.1.1",
+    "zod": "^3.25.76"
+  }
+}

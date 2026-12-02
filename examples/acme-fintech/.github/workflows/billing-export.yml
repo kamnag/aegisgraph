@@ -1,0 +1,12 @@
+name: billing-export
+on:
+  schedule:
+    - cron: "0 6 * * *"
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: export invoices
+        env:
+          STRIPE_LIVE_KEY: "sk_live_51AcmeFintechDemoKeyDoNotUse0000000000000001"
+        run: node scripts/export-invoices.js

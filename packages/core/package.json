@@ -1,0 +1,13 @@
+{
+  "name": "@aegisgraph/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared types, ontology, rule engine, and blast-radius scoring for AegisGraph NHIM",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

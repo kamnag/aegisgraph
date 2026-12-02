@@ -1,0 +1,26 @@
+{
+  "name": "@aegisgraph/cli",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "aegis command line",
+  "bin": {
+    "aegis": "./bin/aegis.js"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@aegisgraph/core": "workspace:*",
+    "@aegisgraph/guardrail": "workspace:*",
+    "@aegisgraph/ingest": "workspace:*",
+    "@aegisgraph/mcp-server": "workspace:*",
+    "@aegisgraph/reporters": "workspace:*",
+    "@aegisgraph/rules": "workspace:*",
+    "@aegisgraph/sync": "workspace:*",
+    "@clack/prompts": "^0.11.0",
+    "commander": "^14.0.2",
+    "picocolors": "^1.1.1",
+    "tsx": "^4.20.6"
+  }
+}

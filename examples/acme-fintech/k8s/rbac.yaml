@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: payments
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: billing-api
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: refunds
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: docs-site
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: read-config
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: docs-read-config
+subjects:
+  - kind: ServiceAccount
+    name: docs-site
+roleRef:
+  kind: Role
+  name: read-config
+  apiGroup: rbac.authorization.k8s.io
