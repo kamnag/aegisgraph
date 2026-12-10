@@ -1,5 +1,7 @@
 # AegisGraph NHIM
 
+Live explorer: [https://aegisgraph.pages.dev](https://aegisgraph.pages.dev)
+
 AegisGraph is an embedded control plane for non-human identity. It reads Terraform, Kubernetes, GitHub Actions, MCP configs, and an ownership file on the machine that already has them, writes one Relate graph file, and answers two questions from that file:
 
 - What can an AI agent reach, through every assume-role hop, not just the role it was given?
@@ -27,7 +29,12 @@ The Acme Fintech example is a synthetic company with five stories:
 
 Relate runs in-process. There is no Bolt server in the default path.
 
-- **Single file.** `aegis scan` writes `aegisgraph.rl`. Constraints, a 384-dimension cosine vector index on policy embeddings, and a full-text index on names all live in that file. `aegis audit`, `aegis impact`, and the guardrail open it read-only after the writing process exits.
+- **Mode:** single file.
+- **Why this mode:** A judge, a CI job, and the guardrail can all open the same `aegisgraph.rl` with no database server. The file is the store of record, so it can sit in git and be inspected after the process exits.
+- **What the graph models:** An agent uses an MCP server, that server authenticates with a credential, the credential grants an identity, that identity can assume another identity, and a policy on the identity permits a resource. Owners, tools, and the file and line that defined each of those nodes are in the graph too.
+
+`aegis scan` writes `aegisgraph.rl`. Constraints, a 384-dimension cosine vector index on policy embeddings, and a full-text index on names all live in that file. `aegis audit`, `aegis impact`, and the guardrail open it read-only after the writing process exits.
+
 - **Vector index.** Rule NHIM-003 calls `db.index.vector.queryNodes` so a policy that is named like a read-only role can still sit next to `AdministratorAccess`. If that procedure is unavailable, the same rule computes cosine similarity in TypeScript.
 - **WASM.** The browser build of Relate cannot open a `.rl` file. `aegis export` writes a JSON snapshot, and the explorer loads that snapshot into an in-memory WASM database. Queries in the explorer do not leave the page. You can also drop the original Terraform, YAML, and JSON files; the same parsers run in the browser and build a new graph.
 
@@ -54,9 +61,9 @@ pnpm demo:agent
 pnpm explorer
 ```
 
-`pnpm explorer` starts the browser UI at `http://localhost:5173`. The checked-in snapshot loads on open. Deployment notes are in [docs/wasm-explorer.md](docs/wasm-explorer.md).
+`pnpm explorer` starts the browser UI at `http://localhost:5173`. The checked-in snapshot loads on open.
 
-The documentation index is [docs/README.md](docs/README.md). The recording script is [docs/demo/demo-runbook.md](docs/demo/demo-runbook.md).
+The product guide is [docs/README.md](docs/README.md). The recording script is [docs/demo.md](docs/demo.md).
 
 ## Where the data lives
 

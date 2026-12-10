@@ -1,6 +1,6 @@
 import { createLocalEmbedder, ingestSources } from "@aegisgraph/ingest";
 import { readRepoFiles, RelateStore } from "@aegisgraph/ingest/node";
-import { AegisRuntimeGuardrail } from "@aegisgraph/guardrail";
+import { AegisRuntimeGuardrail, approveToolCall } from "@aegisgraph/guardrail";
 import { credentialImpact, scoreIdentities } from "@aegisgraph/rules";
 import { loadProject } from "@aegisgraph/rules/node";
 import { runAudit } from "@aegisgraph/core";
@@ -59,6 +59,39 @@ describe("Acme Fintech corpus", () => {
     samples.sort((left, right) => left - right);
     const p95 = samples[Math.floor(samples.length * 0.95)] ?? samples[samples.length - 1];
     expect(p95).toBeLessThan(30);
+
+    const stored = await store.backend().query(
+      "MATCH (agent:AIAgent {name: 'support-copilot'})-[:DECIDED]->(d:ToolDecision {tool_name: 'export_billing_records'}) RETURN d.effect AS effect, d.attack_chain AS chain",
+    );
+    expect(stored.rows[0]?.effect).toBe("DENY");
+    const replay = await guard.check("support-copilot", "export_billing_records", { args: { customer: "acme" } });
+    const again = await guard.check("support-copilot", "export_billing_records", { args: { customer: "acme" } });
+    expect(again.cached).toBe(true);
+    expect(again.effect).toBe("DENY");
+    expect(again.argsHash).toBe(replay.argsHash);
+    const different = await guard.check("support-copilot", "export_billing_records", { args: { customer: "other" }, useCache: false });
+    expect(different.cached).toBe(false);
+    expect(different.argsHash).not.toBe(replay.argsHash);
+
+    await approveToolCall(store.backend(), {
+      agentId: "support-copilot",
+      toolName: "export_billing_records",
+      until: "2099-01-01",
+      justification: "bridge",
+      ownerEmail: "priya.sre@acme.io",
+    });
+    const released = await guard.check("support-copilot", "export_billing_records", { args: { customer: "acme" }, useCache: false });
+    expect(released.effect).toBe("ALLOW");
+    expect(released.approvedUntil).toBe("2099-01-01");
+    await approveToolCall(store.backend(), {
+      agentId: "support-copilot",
+      toolName: "export_billing_records",
+      until: "2000-01-01",
+      justification: "expired",
+      ownerEmail: "priya.sre@acme.io",
+    });
+    const expired = await guard.check("support-copilot", "export_billing_records", { args: { customer: "acme" }, useCache: false });
+    expect(expired.effect).toBe("DENY");
 
     const impact = await credentialImpact(store.backend(), "STRIPE_LIVE_KEY");
     const files = impact?.files.map((file) => file.filePath) ?? [];

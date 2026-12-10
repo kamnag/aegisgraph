@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Deletes generated graph files so the next scan shows them being created.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 
 paths=(
   examples/acme-fintech/aegisgraph.rl

@@ -2,7 +2,7 @@
 # Restore the checked-in copies with git checkout if you need them before scanning.
 
 $ErrorActionPreference = "Stop"
-Set-Location (Resolve-Path (Join-Path $PSScriptRoot "..\.."))
+Set-Location (Resolve-Path (Join-Path $PSScriptRoot ".."))
 
 $paths = @(
   "examples/acme-fintech/aegisgraph.rl",

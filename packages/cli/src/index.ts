@@ -1,5 +1,5 @@
 import { diffFindings, failsThreshold, runAudit, type Finding, type Severity } from "@aegisgraph/core";
-import { AegisRuntimeGuardrail } from "@aegisgraph/guardrail";
+import { AegisRuntimeGuardrail, approveToolCall } from "@aegisgraph/guardrail";
 import { createEmbedder, ingestSources, type EmbedderKind } from "@aegisgraph/ingest";
 import { readRepoFiles, readSnapshotFile, RelateStore, writeSnapshotFile } from "@aegisgraph/ingest/node";
 import { formatImpact, formatReport } from "@aegisgraph/reporters";
@@ -116,6 +116,27 @@ program
     const effect = decision.effect === "ALLOW" ? pc.green("ALLOW") : pc.red("DENY");
     process.stdout.write(`${effect} ${decision.latencyMs.toFixed(2)} ms  ${decision.reason}\n`);
     process.exitCode = decision.effect === "DENY" ? 1 : 0;
+  });
+
+program
+  .command("approve")
+  .description("Let the agent's owner allow a denied tool call until a date")
+  .requiredOption("--agent <id>", "agent id or name")
+  .requiredOption("--tool <name>", "tool name")
+  .requiredOption("--until <date>", "YYYY-MM-DD, the last day the approval works")
+  .option("--by <email>", "owner email, required when the agent has more than one owner")
+  .option("--justification <text>", "why the call is allowed", "approved")
+  .option("--db <file>", "Relate store")
+  .action(async (options: { agent: string; tool: string; until: string; by?: string; justification: string; db?: string }) => {
+    const store = RelateStore.open(resolveDb(options.db));
+    const result = await approveToolCall(store.backend(), {
+      agentId: options.agent,
+      toolName: options.tool,
+      until: options.until,
+      justification: options.justification,
+      ...(options.by ? { ownerEmail: options.by } : {}),
+    });
+    process.stdout.write(`${pc.green("ALLOW")} ${options.agent} ${options.tool} until ${options.until} by ${result.owner}\n`);
   });
 
 program

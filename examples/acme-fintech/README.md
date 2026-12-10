@@ -14,4 +14,4 @@ Synthetic company used by the demo. Nothing here is a real credential. The strin
 | `aegisgraph.rl` | The scanned graph, checked in |
 | `aegisgraph.snapshot.json` | The same graph in the form the browser can load |
 
-How to walk it: [docs/demo/demo-runbook.md](../../docs/demo/demo-runbook.md).
+How to walk it: [docs/demo.md](../../docs/demo.md).

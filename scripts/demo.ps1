@@ -2,7 +2,7 @@
 # Set AEGIS_DEMO_PAUSE=0 to skip the pauses.
 
 $ErrorActionPreference = "Stop"
-Set-Location (Resolve-Path (Join-Path $PSScriptRoot "..\.."))
+Set-Location (Resolve-Path (Join-Path $PSScriptRoot ".."))
 
 function Show-Step([string]$Title) {
   Write-Host ""

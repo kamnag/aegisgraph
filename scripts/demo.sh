@@ -2,7 +2,7 @@
 # Records the Acme Fintech walkthrough with a short pause between steps.
 # Set AEGIS_DEMO_PAUSE=0 to skip the pauses.
 set -euo pipefail
-cd "$(dirname "$0")/../.."
+cd "$(dirname "$0")/.."
 
 step() {
   printf '\n== %s ==\n' "$1"

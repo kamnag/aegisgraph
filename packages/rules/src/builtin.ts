@@ -196,6 +196,7 @@ export const ALLOW_PATH_CYPHER = `
 
 export const GRAPH_NODES_CYPHER = `
   MATCH (n)
+  WHERE NOT n:ToolDecision
   RETURN n.id AS id,
          labels(n)[0] AS label,
          coalesce(n.name, n.email, n.arn_or_uri, n.file_path, n.id) AS name,
@@ -207,5 +208,13 @@ export const GRAPH_NODES_CYPHER = `
 
 export const GRAPH_EDGES_CYPHER = `
   MATCH (a)-[r]->(b)
+  WHERE NOT a:ToolDecision AND NOT b:ToolDecision
   RETURN a.id AS source, b.id AS target, type(r) AS type
+`;
+
+export const DECISIONS_CYPHER = `
+  MATCH (d:ToolDecision)
+  RETURN d.effect AS effect, d.agent_id AS agent, d.tool_name AS tool, d.reason AS reason, d.decided_at AS decidedAt
+  ORDER BY d.decided_at DESC
+  LIMIT 8
 `;

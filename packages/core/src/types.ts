@@ -59,6 +59,7 @@ export const LABELS = [
   "Policy",
   "Resource",
   "CodeArtifact",
+  "ToolDecision",
 ] as const;
 
 export const RELATIONSHIP_TYPES = [
@@ -71,6 +72,8 @@ export const RELATIONSHIP_TYPES = [
   "BOUND_TO",
   "PERMITS",
   "DEFINED_IN",
+  "DECIDED",
+  "APPROVES",
 ] as const;
 
 export interface QueryResult {
@@ -198,10 +201,14 @@ export interface GuardrailDecision {
   effect: "ALLOW" | "DENY";
   agentId: string;
   toolName: string;
+  /** Stable hash of the tool arguments. The same hash replays the stored decision. */
+  argsHash: string;
   latencyMs: number;
   attackChain: string[];
   reason: string;
   cached: boolean;
+  /** Set when a HumanOwner approval turned a stored DENY into ALLOW. */
+  approvedUntil: string | null;
 }
 
 export function failsThreshold(severity: Severity, failOn: Severity | "none"): boolean {

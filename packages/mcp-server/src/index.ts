@@ -24,6 +24,17 @@ function text(data: unknown): { content: Array<{ type: "text"; text: string }> }
   return { content: [{ type: "text", text: typeof data === "string" ? data : JSON.stringify(data, null, 2) }] };
 }
 
+const guards = new Map<string, AegisRuntimeGuardrail>();
+
+function guardFor(db?: string): AegisRuntimeGuardrail {
+  const path = resolveDb(db);
+  const existing = guards.get(path);
+  if (existing) return existing;
+  const guard = AegisRuntimeGuardrail.open(path);
+  guards.set(path, guard);
+  return guard;
+}
+
 export function createMcpServer(): McpServer {
   const server = new McpServer({ name: "aegisgraph", version: "1.0.0" });
   const dbSchema = z.string().optional().describe("Path to an aegisgraph.rl store");
@@ -63,8 +74,7 @@ export function createMcpServer(): McpServer {
       inputSchema: { agentId: z.string(), toolName: z.string(), db: dbSchema },
     },
     async ({ agentId, toolName, db }) => {
-      const guard = AegisRuntimeGuardrail.open(resolveDb(db));
-      return text(await guard.check(agentId, toolName));
+      return text(await guardFor(db).check(agentId, toolName));
     },
   );
 
